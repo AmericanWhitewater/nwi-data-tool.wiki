@@ -37,3 +37,8 @@ psql -d wh2o -U wh2o -h localhost -c "drop table updated_reaches"
 ```
 * Exporting reach_segments shapefile: `make exports/reach_segments/reach_segments.shp`
 
+## Troubleshooting
+
+This has failed in a lot of different ways on different environments. This section just holds helpful tidbits that are not obvious.
+
+* If you've already run it and it's created the tables it needs...it won't process them again. So for example, it splits `reaches` into a variety of `reaches_#{hu4}` tables in the `tmp` schema. Once those tables exist, it won't attempt to re-process `reaches` into the sub-tables. So if something went wrong (in my case, I didn't have the full WBDHU4 dataset loaded), re-running it won't work even once you've solved the underlying problem unless you drop the tables first.
